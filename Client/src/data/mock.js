@@ -133,7 +133,7 @@ export const groups = [
   {
     id: 'g1', name: 'Valorant Nights', icon: '🎯', game: 'Valorant', platform: 'PC',
     description: 'Evening ranked games with a friendly team. Mic recommended.',
-    leader: ME, members: [ME, 'shadow', 'noa', 'lior'], requests: ['maya'],
+    leader: ME, members: [ME, 'shadow', 'noa', 'lior'], requests: ['maya', 'pixel'],
     board: [msg('b1', 'shadow', 'Who is in tonight at 21:00?'), msg('b2', 'lior', 'Count me in.')],
   },
   {
@@ -154,6 +154,12 @@ export const groups = [
     leader: 'maya', members: ['maya'], requests: [],
     board: [],
   },
+  {
+    id: 'g5', name: 'Rocket Squad', icon: '🚗', game: 'Rocket League', platform: 'PC',
+    description: 'Relaxed Rocket League matches and weekend tournaments.',
+    leader: ME, members: [ME, 'lior'], requests: ['dan', 'itay'],
+    board: [msg('b5', 'lior', 'Tournament on Saturday?')],
+  },
 ];
 
 export const posts = [
@@ -167,4 +173,4 @@ export const posts = [
   },
 ];
 
-export const friendRequests = ['shadow', 'dan'];
+export const friendRequests = ['shadow', 'dan', 'lior'];

@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import * as mock from '../data/mock.js';
 
-const KEY = 'gsc-mockup';
+const KEY = 'gsc-mockup-v2';
 const StoreContext = createContext(null);
 
 const initial = () => ({
