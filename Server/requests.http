@@ -1,0 +1,143 @@
+@baseUrl = http://localhost:3000
+
+### ---------- Players ----------
+
+### All players
+GET {{baseUrl}}/api/players
+
+### Search and filter
+GET {{baseUrl}}/api/players?gameId=1&platform=PC&language=Hebrew
+
+### One player
+GET {{baseUrl}}/api/players/1
+
+### Recommended for player 1 (match score with breakdown)
+GET {{baseUrl}}/api/players/1/recommendations
+
+### Create a player
+POST {{baseUrl}}/api/players
+Content-Type: application/json
+
+{ "username": "DragonDan", "description": "Builder", "platforms": ["PC"], "languages": ["Hebrew"], "hours": ["Weekends"], "games": [{ "gameId": 6, "level": 4 }] }
+
+### Update a player (all the profile fields)
+PUT {{baseUrl}}/api/players/4
+Content-Type: application/json
+
+{ "username": "MayaQ", "description": "Updated", "platforms": ["PlayStation"], "languages": ["English"], "hours": ["Evenings"], "games": [{ "gameId": 7, "level": 4 }] }
+
+### Rate a player
+POST {{baseUrl}}/api/players/2/ratings
+Content-Type: application/json
+
+{ "fromId": 1, "stars": 4 }
+
+### ---------- Games ----------
+
+### All games
+GET {{baseUrl}}/api/games
+
+### Add a game
+POST {{baseUrl}}/api/games
+Content-Type: application/json
+
+{ "name": "Fortnite" }
+
+### Rename a game
+PUT {{baseUrl}}/api/games/3
+Content-Type: application/json
+
+{ "name": "LoL" }
+
+### 400 - a game that players use cannot be deleted
+DELETE {{baseUrl}}/api/games/4
+
+### ---------- Groups ----------
+
+### All groups, filtered
+GET {{baseUrl}}/api/groups?gameId=1&search=night
+
+### One group
+GET {{baseUrl}}/api/groups/1
+
+### Create a group
+POST {{baseUrl}}/api/groups
+Content-Type: application/json
+
+{ "name": "Rocket Squad", "description": "Weekend matches", "icon": "🚗", "gameId": 5, "platform": "PC", "leaderId": 1 }
+
+### Edit a group
+PUT {{baseUrl}}/api/groups/1
+Content-Type: application/json
+
+{ "name": "Valorant Nights", "description": "New description", "icon": "🎯", "gameId": 1, "platform": "PC" }
+
+### Ask to join
+POST {{baseUrl}}/api/groups/2/join-requests
+Content-Type: application/json
+
+{ "playerId": 1 }
+
+### Accept the request
+POST {{baseUrl}}/api/groups/2/members
+Content-Type: application/json
+
+{ "playerId": 1 }
+
+### Decline a request
+DELETE {{baseUrl}}/api/groups/1/join-requests/4
+
+### Remove a member
+DELETE {{baseUrl}}/api/groups/1/members/3
+
+### Message board
+GET {{baseUrl}}/api/groups/1/messages
+
+### Write a message
+POST {{baseUrl}}/api/groups/1/messages
+Content-Type: application/json
+
+{ "playerId": 1, "text": "Count me in" }
+
+### Delete a group
+DELETE {{baseUrl}}/api/groups/2
+
+### ---------- Friend requests ----------
+
+### Pending requests of player 1
+GET {{baseUrl}}/api/friend-requests?toId=1
+
+### Send a request
+POST {{baseUrl}}/api/friend-requests
+Content-Type: application/json
+
+{ "fromId": 1, "toId": 4 }
+
+### Accept a request
+PATCH {{baseUrl}}/api/friend-requests/1
+Content-Type: application/json
+
+{ "status": "accepted" }
+
+### Delete a player
+DELETE {{baseUrl}}/api/players/4
+
+### ---------- Error cases ----------
+
+### 404 - player does not exist
+GET {{baseUrl}}/api/players/999
+
+### 400 - missing fields
+POST {{baseUrl}}/api/players
+Content-Type: application/json
+
+{ "username": "x" }
+
+### 400 - broken JSON
+POST {{baseUrl}}/api/games
+Content-Type: application/json
+
+{ "name":
+
+### 404 - unknown route
+GET {{baseUrl}}/api/nothing

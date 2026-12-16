@@ -1,0 +1,57 @@
+<mxfile host="Electron">
+  <diagram name="Admin flow" id="admin-flow">
+    <mxGraphModel dx="2285" dy="841" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="login" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;b&gt;&lt;u&gt;Login Section:&lt;/u&gt;&lt;/b&gt;&lt;div&gt;- Username&lt;/div&gt;&lt;div&gt;- Password&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="200" x="320" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="role" parent="1" style="rhombus;whiteSpace=wrap;html=1;" value="Role?" vertex="1">
+          <mxGeometry height="90" width="120" x="360" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="app" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;b&gt;&lt;u&gt;Main App Screen:&lt;/u&gt;&lt;/b&gt;&lt;div&gt;- User and Group Manager&lt;/div&gt;&lt;div&gt;- Continues as in the main flow chart&lt;/div&gt;" vertex="1">
+          <mxGeometry height="110" width="220" x="30" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="admin" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;b&gt;&lt;u&gt;Admin Home Screen:&lt;/u&gt;&lt;/b&gt;&lt;div&gt;- Manage Users&lt;/div&gt;&lt;div&gt;- Reported Posts&lt;/div&gt;&lt;div&gt;- Manage Games&lt;/div&gt;&lt;div&gt;- Logout&lt;/div&gt;" vertex="1">
+          <mxGeometry height="110" width="200" x="470" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="users" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;b&gt;&lt;u&gt;Manage Users Screen&lt;/u&gt;&lt;/b&gt;&lt;div&gt;- List of users&lt;/div&gt;&lt;div&gt;- Search by username&lt;/div&gt;&lt;div&gt;- Block user&lt;/div&gt;&lt;div&gt;- Unblock user&lt;/div&gt;" vertex="1">
+          <mxGeometry height="120" width="180" x="270" y="530" as="geometry" />
+        </mxCell>
+        <mxCell id="posts" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;b&gt;&lt;u&gt;Reported Posts Screen&lt;/u&gt;&lt;/b&gt;&lt;div&gt;- List of reported posts&lt;/div&gt;&lt;div&gt;- Report reason&lt;/div&gt;&lt;div&gt;- Delete post&lt;/div&gt;&lt;div&gt;- Dismiss report&lt;/div&gt;" vertex="1">
+          <mxGeometry height="120" width="180" x="480" y="530" as="geometry" />
+        </mxCell>
+        <mxCell id="games" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;b&gt;&lt;u&gt;Manage Games Screen&lt;/u&gt;&lt;/b&gt;&lt;div&gt;- List of games&lt;/div&gt;&lt;div&gt;- Add game&lt;/div&gt;&lt;div&gt;- Edit game&lt;/div&gt;&lt;div&gt;- Remove game&lt;/div&gt;" vertex="1">
+          <mxGeometry height="120" width="180" x="690" y="530" as="geometry" />
+        </mxCell>
+        <mxCell id="e-login-role" edge="1" parent="1" source="login" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="role">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-role-app" edge="1" parent="1" source="role" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0;exitY=0.5;entryX=0.5;entryY=0;" target="app" value="User">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-role-admin" edge="1" parent="1" source="role" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" target="admin" value="System Admin">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-admin-users" edge="1" parent="1" source="admin" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=classic;startFill=1;exitX=0.25;exitY=1;entryX=0.5;entryY=0;" target="users">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-admin-posts" edge="1" parent="1" source="admin" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=classic;startFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="posts">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-admin-games" edge="1" parent="1" source="admin" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=classic;startFill=1;exitX=0.75;exitY=1;entryX=0.5;entryY=0;" target="games">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-admin-login" edge="1" parent="1" source="admin" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" target="login" value="Logout">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="760" y="375" />
+              <mxPoint x="760" y="85" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
