@@ -1,0 +1,95 @@
+:root {
+  --bg: #f5f6fb;
+  --panel: #ffffff;
+  --line: #d9dcea;
+  --text: #1c1e33;
+  --muted: #5d6180;
+  --accent: #6d3fd1;
+  --highlight: #3f6b12;
+  --soft: #ecebf8;
+  font-family: system-ui, 'Segoe UI', sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.45; }
+h1, h2, p { margin: 0; }
+h1 { font-size: 1.6rem; overflow-wrap: anywhere; }
+h2 { font-size: 1.1rem; margin-top: 0.4rem; }
+h1 b, .brand b { color: var(--highlight); }
+a { color: var(--highlight); }
+small { display: block; color: var(--muted); }
+
+.shell { display: grid; grid-template-columns: 220px minmax(0, 1fr); min-height: 100vh; }
+nav { display: flex; flex-direction: column; gap: 0.25rem; padding: 1rem; background: var(--panel); border-right: 1px solid var(--line); position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+nav a { padding: 0.55rem 0.7rem; border-radius: 8px; color: var(--text); text-decoration: none; }
+nav a.active { background: var(--accent); color: #fff; }
+nav button { margin-top: auto; }
+.brand { font-size: 1.3rem; font-weight: 700; padding: 0.4rem 0.7rem 1rem; }
+main { display: flex; flex-direction: column; gap: 0.8rem; padding: 1.5rem; width: 100%; max-width: 900px; margin: 0 auto; }
+.auth { max-width: 420px; justify-content: center; min-height: 100vh; text-align: center; }
+.auth form { text-align: left; }
+
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 1rem; }
+.row { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+.stack { display: flex; flex-direction: column; gap: 0.6rem; }
+.grid { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.grow { flex: 1; min-width: 0; }
+.plain { color: inherit; text-decoration: none; }
+.muted { color: var(--muted); }
+.clip { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.side { display: flex; flex-direction: column; align-items: flex-end; gap: 0.2rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+.hero { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; text-align: center; }
+.tiles { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+.tile { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; }
+.tile > span { font-size: 2rem; }
+
+.avatar { display: grid; place-items: center; flex: none; border-radius: 50%; background: var(--soft); }
+.avatar.md { width: 44px; height: 44px; font-size: 1.5rem; }
+.avatar.lg { width: 60px; height: 60px; font-size: 2rem; }
+.avatar.xl { width: 96px; height: 96px; font-size: 3.2rem; }
+.badges { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.badge { align-self: flex-start; border: 1px solid var(--line); border-radius: 99px; padding: 0.05rem 0.55rem; font-size: 0.75rem; color: var(--muted); }
+.count { display: inline-block; min-width: 1.4em; margin-left: 0.4rem; padding: 0 0.35em; border-radius: 99px; background: var(--highlight); color: #fff; font-size: 0.75rem; font-weight: 700; text-align: center; }
+.score { font-size: 1.3rem; font-weight: 700; color: var(--highlight); }
+.notice { border: 1px solid var(--highlight); border-radius: 8px; padding: 0.6rem; }
+
+button, .button { font: inherit; border: 1px solid var(--accent); background: var(--accent); color: #fff; border-radius: 8px; padding: 0.45rem 0.9rem; cursor: pointer; text-decoration: none; text-align: center; }
+button:disabled { opacity: 0.55; cursor: default; }
+button.ghost { background: transparent; color: var(--text); }
+button.link { background: none; border: none; padding: 0.1rem 0.25rem; color: var(--highlight); }
+button.danger { background: #c62828; border-color: #c62828; }
+button.pick { background: transparent; border-color: var(--line); font-size: 1.4rem; margin: 0.15rem; padding: 0.25rem 0.5rem; }
+button.pick.on { border-color: var(--highlight); background: var(--soft); }
+input, select, textarea { font: inherit; width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 0.5rem; }
+input[type='checkbox'] { width: auto; }
+label { display: flex; flex-direction: column; gap: 0.25rem; color: var(--muted); font-size: 0.9rem; }
+label.check { display: inline-flex; flex-direction: row; align-items: center; margin-right: 0.9rem; color: var(--text); }
+.row > select { width: auto; }
+fieldset { border: 1px solid var(--line); border-radius: 8px; min-width: 0; }
+.filters { display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+.sendbox { flex-wrap: nowrap; }
+.sendbox input { min-width: 0; }
+
+.bar { display: grid; grid-template-columns: 1fr auto; gap: 0.2rem; margin-top: 0.8rem; }
+progress { grid-column: 1 / -1; width: 100%; height: 8px; accent-color: var(--highlight); }
+.stars button { font-size: 1.5rem; }
+.chat { display: flex; flex-direction: column; gap: 0.5rem; }
+.bubble { align-self: flex-start; max-width: 80%; padding: 0.5rem 0.75rem; border-radius: 12px; background: var(--soft); overflow-wrap: anywhere; }
+.bubble.mine { align-self: flex-end; background: #ddd0fb; }
+.votes { display: block; text-align: right; }
+.votes button { opacity: 0.7; }
+.votes button.on { opacity: 1; }
+.picture { display: grid; place-items: center; height: 180px; font-size: 4rem; border-radius: 8px; background: linear-gradient(135deg, hsl(var(--hue) 75% 85%), hsl(calc(var(--hue) + 60) 75% 75%)); }
+
+@media (max-width: 720px) {
+  .shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  nav { flex-direction: row; flex-wrap: wrap; height: auto; position: static; border-right: none; border-bottom: 1px solid var(--line); padding: 0.6rem; }
+  nav a { font-size: 0.85rem; padding: 0.35rem 0.5rem; }
+  nav button { margin-top: 0; font-size: 0.85rem; padding: 0.35rem 0.5rem; }
+  .brand { width: 100%; padding: 0.2rem 0.5rem; }
+  main { padding: 1rem; }
+  .side { flex-basis: 100%; flex-direction: row; flex-wrap: wrap; align-items: center; }
+}
+
+.error { color: #b3261e; font-size: 0.85rem; }
