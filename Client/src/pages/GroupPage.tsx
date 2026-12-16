@@ -6,6 +6,7 @@ import Empty from '../components/Empty.tsx';
 import SendBox from '../components/SendBox.tsx';
 import { useGroup } from '../hooks/useGroup.ts';
 import { useStore } from '../hooks/useStore.ts';
+import { GAME_INFO } from '../data/gameInfo.ts';
 import { ME } from '../data/mock.ts';
 
 // One screen covers both "Group" and "Managed Group": the leader also sees join requests.
@@ -18,6 +19,7 @@ const GroupPage = () => {
   return (
     <>
       <div className="card hero">
+        {GAME_INFO[group.game] && <img className="banner" src={GAME_INFO[group.game].hero} alt="" />}
         <Avatar icon={group.icon} size="xl" />
         <h1>{group.name}</h1>
         <Badges items={[group.game, group.platform]} />

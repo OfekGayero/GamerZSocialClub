@@ -4,6 +4,7 @@ import IconPicker from './IconPicker.tsx';
 import Select from './Select.tsx';
 import { useStore } from '../hooks/useStore.ts';
 import { AVATARS, HOURS, LANGUAGES, LEVELS, PLATFORMS } from '../data/mock.ts';
+import { GAME_INFO } from '../data/gameInfo.ts';
 import type { PlayerGame, User } from '../types.ts';
 
 // One item per line, without empty lines or duplicates
@@ -42,7 +43,6 @@ const ProfileForm = ({ initialData, onDone }: { initialData: User; onDone: () =>
     saveProfile({
       ...formData,
       recentGame,
-      achievements: clean(formData.achievements),
       challenges: clean(formData.challenges),
     });
     onDone();
@@ -82,10 +82,25 @@ const ProfileForm = ({ initialData, onDone }: { initialData: User; onDone: () =>
       <CheckGroup label="Platforms" options={PLATFORMS} selected={formData.platforms} onChange={(v) => setField('platforms', v)} />
       <CheckGroup label="Active hours" options={HOURS} selected={formData.hours} onChange={(v) => setField('hours', v)} />
       <CheckGroup label="Languages" options={LANGUAGES} selected={formData.languages} onChange={(v) => setField('languages', v)} />
-      <label>
-        Achievements (one per line)
-        <textarea rows={3} value={formData.achievements.join('\n')} onChange={(e) => setField('achievements', e.target.value.split('\n'))} />
-      </label>
+      {formData.games
+        .filter((g) => (GAME_INFO[g.name]?.achievements.length ?? 0) > 0)
+        .map((g) => {
+          const { achievements } = GAME_INFO[g.name];
+          return (
+            <details key={g.name}>
+              <summary>
+                {g.name} achievements ({achievements.filter((a) => formData.achievements.includes(a.id)).length} of {achievements.length})
+              </summary>
+              <CheckGroup
+                label="Unlocked"
+                options={achievements.map((a) => a.id)}
+                labelOf={(id) => achievements.find((a) => a.id === id)?.name ?? id}
+                selected={formData.achievements}
+                onChange={(v) => setField('achievements', v)}
+              />
+            </details>
+          );
+        })}
       <label>
         Challenges (one per line)
         <textarea rows={3} value={formData.challenges.join('\n')} onChange={(e) => setField('challenges', e.target.value.split('\n'))} />

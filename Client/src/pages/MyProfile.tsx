@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import Avatar from '../components/Avatar.tsx';
 import Badges from '../components/Badges.tsx';
+import GameShelf from '../components/GameShelf.tsx';
+import PlayerAchievements from '../components/PlayerAchievements.tsx';
 import InfoList from '../components/InfoList.tsx';
 import ProfileForm from '../components/ProfileForm.tsx';
 import { useStore } from '../hooks/useStore.ts';
-import { LEVELS } from '../data/mock.ts';
 import { averageRating } from '../utils/matchScore.ts';
 
 const MyProfile = () => {
@@ -29,9 +30,12 @@ const MyProfile = () => {
             </div>
             <button onClick={() => setIsEditing(true)}>Edit profile</button>
           </div>
-          <InfoList title="Games played" items={me.games.map((g) => `${g.name} (${LEVELS[g.level - 1]})`)} />
+          <div className="card">
+            <h2>Games played</h2>
+            <GameShelf games={me.games} />
+          </div>
           <InfoList title="Active hours" items={me.hours} />
-          <InfoList title="Achievements" items={me.achievements} />
+          <PlayerAchievements player={me} />
           <InfoList title="Challenges" items={me.challenges} />
         </>
       )}

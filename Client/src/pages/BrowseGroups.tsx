@@ -5,6 +5,7 @@ import Badges from '../components/Badges.tsx';
 import Empty from '../components/Empty.tsx';
 import Select from '../components/Select.tsx';
 import { useStore } from '../hooks/useStore.ts';
+import { GAME_INFO } from '../data/gameInfo.ts';
 import { ME, PLATFORMS } from '../data/mock.ts';
 
 const BrowseGroups = () => {
@@ -31,6 +32,7 @@ const BrowseGroups = () => {
       <div className="grid">
         {results.map((g) => (
           <div key={g.id} className="card stack">
+            {GAME_INFO[g.game] && <img className="banner" src={GAME_INFO[g.game].hero} alt="" />}
             <Link to={`/groups/${g.id}`} className="row plain">
               <Avatar icon={g.icon} />
               <strong>{g.name}</strong>

@@ -6,6 +6,7 @@ import AdminHome from './pages/AdminHome.tsx';
 import BrowseGroups from './pages/BrowseGroups.tsx';
 import FindPlayers from './pages/FindPlayers.tsx';
 import Friends from './pages/Friends.tsx';
+import GamePage from './pages/GamePage.tsx';
 import GroupMembers from './pages/GroupMembers.tsx';
 import GroupPage from './pages/GroupPage.tsx';
 import Home from './pages/Home.tsx';
@@ -67,6 +68,7 @@ const App = () => {
           <Route path="/find" element={<FindPlayers />} />
           <Route path="/players/:id" element={<PlayerProfile />} />
           <Route path="/profile" element={<MyProfile />} />
+          <Route path="/games/:id" element={<GamePage />} />
           <Route path="/friends" element={<Friends />} />
           <Route path="/messages/:id" element={<Messages />} />
           <Route path="/posts" element={<Posts />} />

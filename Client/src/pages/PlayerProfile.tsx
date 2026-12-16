@@ -4,10 +4,12 @@ import Badges from '../components/Badges.tsx';
 import Collapse from '../components/Collapse.tsx';
 import Empty from '../components/Empty.tsx';
 import FriendButton from '../components/FriendButton.tsx';
+import GameShelf from '../components/GameShelf.tsx';
+import PlayerAchievements from '../components/PlayerAchievements.tsx';
 import MatchBreakdown from '../components/MatchBreakdown.tsx';
 import PlayerRow from '../components/PlayerRow.tsx';
 import { useStore } from '../hooks/useStore.ts';
-import { LEVELS, ME } from '../data/mock.ts';
+import { ME } from '../data/mock.ts';
 import { averageRating } from '../utils/matchScore.ts';
 
 const PlayerProfile = () => {
@@ -41,16 +43,11 @@ const PlayerProfile = () => {
       <MatchBreakdown me={me} player={player} />
       <div className="card">
         <h2>Games</h2>
-        {player.games.map((g) => (
-          <div key={g.name} className="row">
-            <span className="grow">{g.name}</span>
-            <small>{LEVELS[g.level - 1]}</small>
-          </div>
-        ))}
+        <GameShelf games={player.games} />
         <small>Usually plays: {player.hours.join(', ')}</small>
       </div>
+      <PlayerAchievements key={player.id} player={player} />
       {/* The key closes the section again when another player is shown */}
-      <Collapse key={`achievements-${player.id}`} title="Achievements" items={player.achievements} />
       <Collapse key={`challenges-${player.id}`} title="Challenges" items={player.challenges} />
       <h2>Friends list</h2>
       {player.friends.length === 0 && <Empty>No friends yet.</Empty>}

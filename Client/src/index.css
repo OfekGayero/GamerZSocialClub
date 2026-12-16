@@ -93,3 +93,30 @@ progress { grid-column: 1 / -1; width: 100%; height: 8px; accent-color: var(--hi
 }
 
 .error { color: #b3261e; font-size: 0.85rem; }
+
+.shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 0.75rem; margin-bottom: 0.5rem; }
+.game-card { display: flex; flex-direction: column; gap: 0.25rem; }
+.game-card img, .no-cover { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 10px; background: var(--soft); }
+.no-cover { display: grid; place-items: center; font-size: 2rem; }
+.banner { display: block; width: 100%; aspect-ratio: 16 / 6; object-fit: cover; border-radius: 10px; background: var(--soft); }
+.game-hero img { display: block; width: 100%; aspect-ratio: 16 / 7; object-fit: cover; border-radius: 10px; background: var(--soft); }
+.achievements { list-style: none; padding: 0; }
+.achievements li { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0; border-top: 1px solid var(--line); }
+.achievements img, .trophy { width: 48px; height: 48px; border-radius: 8px; }
+.trophy { display: grid; place-items: center; background: var(--soft); font-size: 1.4rem; }
+.achievements strong, .achievements .grow small { display: block; }
+.locked img, .locked .trophy { filter: grayscale(1); opacity: 0.5; }
+
+.system-tabs { display: flex; gap: 0.5rem; margin-bottom: 0.5rem; }
+.system-tabs button { padding: 0.3rem 0.9rem; }
+.system-tabs .xbox { background: #107c10; }
+.system-tabs .psn { background: #0070d1; }
+.system-tabs .steam { background: #1b2838; }
+.system-tabs .off { background: var(--soft); color: inherit; }
+.score { font-size: 1.3rem; font-weight: 700; }
+.reward { text-align: right; }
+.reward strong, .reward small { display: block; }
+.gamerscore { color: #107c10; }
+.trophy.bronze { background: #b0703c; }
+.trophy.silver { background: #a9b0bb; }
+.trophy.gold { background: #d9a521; }

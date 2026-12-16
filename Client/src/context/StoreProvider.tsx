@@ -3,7 +3,7 @@ import { StoreContext, type StoreActions, type StoreState } from './storeContext
 import * as mock from '../data/mock.ts';
 import type { Group, Post, User } from '../types.ts';
 
-const STORAGE_KEY = 'gsc-mockup-v2';
+const STORAGE_KEY = 'gsc-mockup-v6';
 
 const INITIAL_STATE: StoreState = {
   loggedIn: false,

@@ -22,6 +22,40 @@ export interface User {
   friends: string[];
 }
 
+export interface Achievement {
+  id: string; // 'game-id:name', this is what a player's unlocked list holds
+  name: string;
+  description: string;
+  icon: string; // image address, '' when there is none
+  // A missing value means the achievement does not exist on that system
+  xbox?: number; // gamerscore
+  psn?: TrophyTier;
+  steam?: number; // percent of all players who unlocked it
+}
+
+export type System = 'xbox' | 'psn' | 'steam';
+export type TrophyTier = 'bronze' | 'silver' | 'gold';
+
+export interface SystemTotals {
+  xbox?: { count: number; gamerscore: number };
+  psn?: { count: number; bronze: number; silver: number; gold: number; platinum: number };
+  steam?: { count: number };
+}
+
+export interface GameInfo {
+  id: string; // used in the /games/:id route
+  publisher: string;
+  cover: string;
+  hero: string;
+  source: string;
+  totals: SystemTotals;
+  pcSystem?: System; // only when PC players do not use Steam for this game
+  achievements: Achievement[];
+}
+
+// A game as written in the data files, before the ids are added
+export type RawGameInfo = Omit<GameInfo, 'achievements'> & { achievements: Omit<Achievement, 'id'>[] };
+
 export interface Message {
   id: string;
   from: string;
